@@ -13,6 +13,8 @@
     * Using Git
         * In the terminal I think it should be easy, and bear no conflict with iCloud
         * In Xcode I wonder.  My notes in Notes say that GitHub's token was written to Keychain then Xcode got the credentials through Keychain
+            * Therefore it might be possible by having duplicate keychains?
+            * But there are certain settings within Xcode that I want (I think) to persist across machines.  So maybe exporting some kind of profile is a better way of doing it?
 ***
 ***
 
