@@ -1,3 +1,7 @@
+* I started working on a new computer.
+* This page details the order of operations I used to set up the new computer.
+* After this is "finished" (or near-enough) I **might** re-structure this into sections based on the App instead of leaving it as a chronology, but I don't know.
+
 ### Sort-Of a To-Do List
 * Writing this Wiki (a.k.a. setting up AMP computer)
     * Terminal asks for my confirmation every time I "ls" a new folder
