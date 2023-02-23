@@ -30,7 +30,7 @@
 
 ### Install Git in Terminal
 * Open Terminal
-* Keystrokes were "git --help<enter>
+* Keystrokes were "git --help<enter>"
 * Terminal returned this pop-up.
 
     <img width="460" alt="Screenshot 2023-02-08 at 3 12 41 AM" src="https://user-images.githubusercontent.com/78188208/217472186-da3c43a3-82c2-4422-bdd4-aaac6c878c85.png">
@@ -137,3 +137,39 @@
         > PS1="$userShortID $twoDirectories $shebang $userInput"
 
 * Text
+
+
+
+
+### Install Miniconda
+* I downloaded "Miniconda3-latest-MacOSX-arm64.pkg" from [this link.](https://github.com/conda/conda/issues/12317)
+    * This thread says Apple M2, but I installed on Apple M1 Pro
+* Installer was GUI-based & gave me the option to only install on the User Account I was currently in.
+* After installing I opened Terminal and it already had (<<env>>) in the prompt.
+
+
+
+### Managing Miniconda Environments
+* The location of the default Conda Environment ("base") is /Users/<username>/miniconda3
+    * You can make a new Environment by executing the command "onda create -n <name> <options"
+        * This new environment will be located in /Users/<username>/miniconda3/envs/<name>
+    * You have the option to make the Environment somewhere else by using the option "-p" instead of "-n"
+        > conda create -p </custom/path/to/env> <options>
+        * Be aware :
+            * This Environment will not have a name.  You will have to activate it by executing "conda activate </custom/path/to/env>", and then the path will appear in Terminal's Prompt.
+            * [This link](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#specifying-a-location-for-an-environment) explains how to do this, as well as how to edit the Terminal's Prompt to shorten the path.
+            * If you wish to delete this Environment you must include "-p </custom/path/to/env>" in the delete command.
+
+
+
+### How (and Why) I Set Up My Environments
+* Miniconda makes a root Environment called "base".  I like to avoid using root <anything> because I run the risk of changing something, and then maybe documentation no longer applies 1:1 (especially if I have an issue to fix).
+* At this point in time I use exclusively use Miniconda for Python Environments, so I will make a Python Environment that will act as my not-exactly-default Environment.
+    * What I mean by this is that when Terminal is opened, it will automatically load this Environment.
+    * I can still access the root environment via the command "conda activate base" , or by repeating the command "conda deactivate" until "(base)" is shown in the Prompt.
+* Make a new Environment.  I will make a Python Environment with some packages that I commonly use.  In this way, I will have a sandbox environment I can play around in as soon as I log on:
+    * Execute the command "conda create -n sandbox python=3.9 scipy numpy pandas"
+* Have zsh activate this Environment upon opening Terminal:
+    * Execute the command "vim ~/.zshrc"
+    * The last thing in your .zshrc file should be the block of text relating to "# >>> conda initialize >>>"
+    * Add a new line under this block of text and add the command "conda activate sandbox"
