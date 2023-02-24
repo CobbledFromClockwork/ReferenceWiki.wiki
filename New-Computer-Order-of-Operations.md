@@ -167,9 +167,14 @@
 * At this point in time I use exclusively use Miniconda for Python Environments, so I will make a Python Environment that will act as my not-exactly-default Environment.
     * What I mean by this is that when Terminal is opened, it will automatically load this Environment.
     * I can still access the root environment via the command "conda activate base" , or by repeating the command "conda deactivate" until "(base)" is shown in the Prompt.
-* Make a new Environment.  I will make a Python Environment with some packages that I commonly use.  In this way, I will have a sandbox environment I can play around in as soon as I log on:
+* Make a new Environment.
+    * I will make a Python Environment with some packages that I commonly use.  
+    * In this way, I will have a sandbox environment I can play around in as soon as I log on.
     * Execute the command "conda create -n sandbox python=3.9 scipy numpy pandas"
 * Have zsh activate this Environment upon opening Terminal:
     * Execute the command "vim ~/.zshrc"
-    * The last thing in your .zshrc file should be the block of text relating to "# >>> conda initialize >>>"
-    * Add a new line under this block of text and add the command "conda activate sandbox"
+    * At the very bottom of your .zshrc file there should be several lines of text relating to "# >>> conda initialize >>>"
+    * Add a new line under "# <<< conda initialize <<<" and add the command "conda activate sandbox"
+* Some oddities I noticed :
+    * When I made the Environment on the M1 Pro device (while writing this section) Miniconda's "Downloading and Extracting Packages" actions happened simultaneously.  When I (later) did the same actions on my M1 device, these actions happened sequentially.
+    * The M1 device is much older, installing Miniconda was via HomeBrew, and some other steps were involved as well due to the newness of Apple Silicon.
