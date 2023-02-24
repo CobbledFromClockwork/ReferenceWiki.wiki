@@ -62,7 +62,7 @@
 
 
 ### Check Default Decoration in VIM
-* Let's see the OEM graphic configuration of VIM.  Execute "vim /etc/zshrc" and we see some decoration after the end of the file, where VIM handles the User scrolling too far.
+* Let's see the OEM graphic configuration of VIM.  Execute "vim /etc/zshrc".  We see that VIM's only decoration is after the end of the file (where have scrolled too far).
 
     <img width="562" alt="Screenshot 2023-02-08 at 4 02 25 AM" src="https://user-images.githubusercontent.com/78188208/217483769-d5d36bba-6610-4e2d-82f7-9bc30925d0db.png">
 
