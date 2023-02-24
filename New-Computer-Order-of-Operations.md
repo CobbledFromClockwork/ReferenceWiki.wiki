@@ -134,7 +134,9 @@
         >
         > shebang="%#"
         >
-        > PS1="$userShortID $twoDirectories $shebang $userInput"
+        > spacing="        "
+        >
+        > PS1="$userShortID $twoDirectories $spacing $shebang $userInput"
 
 * Text
 
