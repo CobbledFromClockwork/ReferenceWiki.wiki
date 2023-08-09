@@ -20,6 +20,7 @@
         E[offset_Gasket_Neighbors]
         J[gasket_Fillet]
 
+
         RA1[ref_FDM_MinThickness]
         UA1[User Input]
 
@@ -39,4 +40,5 @@
         B       --> D
 
         E       --> J
+        J       --> I
 ```
