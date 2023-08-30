@@ -38,7 +38,7 @@
 * Use the command ```set cursorcolumn``` to highlight the column the Cursor is currently in
 * Use the command ```set cursorline``` to highlight the row the Cursor is currently in
 * If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually
-    * You can either use the command ```set termguicolors``` (but I don't actually understand what this command does) or manually specify colors and formatting by using the command ```highlight colorcolumn cterm=\<choice\> ctermbg=\<color\> ctermfg=\<color\> ctermul=\<color\>```
+    * You can either use the command ```set termguicolors``` (but I don't actually understand what this command does) or individually specify colors and formatting for the column and row by using the command ```highlight \<command\> cterm=\<choice\> ctermbg=\<color\> ctermfg=\<color\> ctermul=\<color\>```
         * For information on what color choices are available to you refer to [this section](#Color-Choices)
         * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now , I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
         * Option "ctermbg" sets the color for the highlight ("None" is acceptable)
