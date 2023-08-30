@@ -36,7 +36,7 @@
 * Use the command "set cursorline"
 * If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which you can read about below.
 ### Setting colors manually
-* Use the command "highlight colorcolumn cterm=<choice> ctermbg=<choice> ctermfg=<choice> ctermul=<choice>"
+* Use the command "highlight colorcolumn cterm=\<choice\> ctermbg=\<choice\> ctermfg=\<choice\> ctermul=\<choice\>"
     * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
     * Option "ctermbg" sets the color for the highlight
     * Option "ctermfg" sets the color for the text that is being highlighted
