@@ -18,7 +18,34 @@
 * Vim reads a file (typically "~/.vimrc") to decorate things like the color of the text , syntax highlighting , show matching () or [] , etc.
 * The file ~/.vimrc does not exist by default. You can make it with the terminal command "touch"
     * e.g. "touch ~/.vimrc"
-* Here is my vimrc file. The comments are helpful to an extent , but I will give a detailed explanation in the next section
+
+
+## Color Choices
+* In Vim you can run the command ":echo &t_Co" to return how many colors your terminal is supporting. Cross-reference this number with [this resource](https://vimhelp.org/syntax.txt.html#cterm-colors) to see what named colors are available to you.
+
+
+## Modes
+* Vim also has several "Modes" and I also don't understand how to distinguish between them.
+
+
+## Decoration
+### Highlight the column
+* Use the command "set cursorcolumn"
+* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which you can read about below.
+### Highlight the row
+* Use the command "set cursorline"
+* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which you can read about below.
+### Setting colors manually
+* Use the command "highlight colorcolumn cterm=<choice> ctermbg=<choice> ctermfg=<choice> ctermul=<choice>"
+    * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
+    * Option "ctermbg" sets the color for the highlight
+    * Option "ctermfg" sets the color for the text that is being highlighted
+    * Option "ctermul" I am not clear what it does. Its use may be tied to Option "cterm"?
+* For more information on color choices refer to [this section](#Color-Choices)
+* When referring specifically to the situation of commands "cursorcolumn" and/or "cursorline" not producing visible results in a Color Terminal in Dark Mode , you can use the command "set termguicolors" but I don't actually understand what this does.
+
+
+# My vimrc File
 ```
 " Enable syntax highlighting
 syntax enable
@@ -68,8 +95,3 @@ set foldlevel=99
 ```
 
 
-## Decorating Color Terminal Vim
-* In Vim you can run the command ":echo &t_Co" to return how many colors your terminal is supporting. Cross-reference this number with [this resource](https://vimhelp.org/syntax.txt.html#cterm-colors) to see what named colors are available to you.
-
-
-* Vim also has several "Modes" and I also don't understand how to distinguish between them.
