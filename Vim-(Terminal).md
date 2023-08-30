@@ -34,22 +34,22 @@
 
 
 ## Decoration
-### Highlight the column
-* Use the command ```set cursorcolumn```
-* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which I describe [here](#setting-colors-manually).
+### Highlight the Cursor's Column / Row
+* Use the command ```set cursorcolumn``` to highlight the column the Cursor is currently in
+* Use the command ```set cursorline``` to highlight the row the Cursor is currently in
+* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually
+    * You can either use the command ```set termguicolors``` (but I don't actually understand what this command does) or manually specify colors and formatting by using the command ```highlight colorcolumn cterm=\<choice\> ctermbg=\<color\> ctermfg=\<color\> ctermul=\<color\>```
+        * For information on what color choices are available to you refer to [this section](#Color-Choices)
+        * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now , I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
+        * Option "ctermbg" sets the color for the highlight ("None" is acceptable)
+        * Option "ctermfg" sets the color for the text that is being highlighted ("None" is acceptable)
+        * Option "ctermul" I am not clear what it does. Its use may be tied to Option "cterm"?  ("None" is acceptable)
+    * Here are some combinations of choices that I have found to be appealing
+        * cterm=inverse ctermbg=None    ctermfg=None    ctermul=None
+        * cterm=None    ctermbg=Black   ctermfg=Red     ctermul=None
+        * cterm=None    ctermbg=Red     ctermfg=White   ctermul=None
 
-### Highlight the row
-* Use the command ```set cursorline```
-* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which I describe [here](#setting-colors-manually).
 
-### Setting colors manually
-* When referring specifically to the situation where commands ```set cursorcolumn``` and/or ```cursorline``` do not produce visible results in a Color Terminal that operates in Dark Mode , you can use the command ```set termguicolors``` instead of performing the below steps (but I don't actually understand what this command does).
-* Use the command ```highlight colorcolumn cterm=\<choice\> ctermbg=\<color\> ctermfg=\<color\> ctermul=\<color\>``` to manually specify colors and formatting
-    * For more information on color choices refer to [this section](#Color-Choices)
-    * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
-    * Option "ctermbg" sets the color for the highlight
-    * Option "ctermfg" sets the color for the text that is being highlighted
-    * Option "ctermul" I am not clear what it does. Its use may be tied to Option "cterm"?
 
 ### Tabs , Spaces , and Indentation
 #### Set size of Tab
@@ -68,6 +68,9 @@
 ### Highlight Matching Pair of Parentheticals
 * Vim can automatically highlight the matching pair of parentheticals with the command ```set showmatch```
 
+### Color Specific Column(s)
+* Use the command ```set colorcolumn=\<integer\>```
+* The default color choice is "DarkRed"
 
 
 
