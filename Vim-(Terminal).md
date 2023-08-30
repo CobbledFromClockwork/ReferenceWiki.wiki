@@ -60,6 +60,8 @@
 #### Indentation
 * You can set the size (number of spaces) an indent occupies with the command ```set shiftwidth=\<integer\>```
     * I do not know the behavior of the indent command when ```set noexpandtab``` is the case
+* Vim can automatically indent code when it recognizes certain situations (functions , etc.) with the command ```set autoindent```
+    * I don't know , but I assume this requires ```filetype on``` to be active
 
 ### Line numbers
 * You can show the absolute line numbers with the command ```set number```
