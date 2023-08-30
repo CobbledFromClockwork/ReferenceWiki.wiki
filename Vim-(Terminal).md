@@ -1,7 +1,7 @@
 # Setting Up
 ## Install Vim
 * Open Terminal
-* Execute "vim --version" in Terminal.  If Vim is not installed , then you will receive an error and you should go to [Vim's Website](https://www.vim.org/download.php) and follow their download instructions. If Vim is already installed , then Terminal will return something like the image below :
+* Execute ```vim --version``` in Terminal.  If Vim is not installed , then you will receive an error and you should go to [Vim's Website](https://www.vim.org/download.php) and follow their download instructions. If Vim is already installed , then Terminal will return something like the image below :
 
     <img width="782" alt="Screenshot 2023-02-08 at 3 38 10 AM" src="https://user-images.githubusercontent.com/78188208/217478040-64634cd4-8599-43c6-aad5-ff5214e227d0.png">
 
@@ -11,17 +11,22 @@
     * Normal Terminal
     * Color Terminal
     * GUI
-* **I am not sure how to determine whether one is in Normal Terminal or Color Terminal**
+* **I am not sure how to determine whether one is in Normal Terminal or Color Terminal , but GUI seems obvious**
+
+
+
+
 
 # Customizing
 ## Vim configuration File
 * Vim reads a file (typically "~/.vimrc") to decorate things like the color of the text , syntax highlighting , show matching () or [] , etc.
 * The file ~/.vimrc does not exist by default. You can make it with the terminal command "touch"
-    * e.g. "touch ~/.vimrc"
+    * e.g. ```touch ~/.vimrc```
 
 
 ## Color Choices
-* In Vim you can run the command ":echo &t_Co" to return how many colors your terminal is supporting. Cross-reference this number with [this resource](https://vimhelp.org/syntax.txt.html#cterm-colors) to see what named colors are available to you.
+* In Vim you can run the command ```:echo &t_Co``` to return how many colors your terminal is supporting. Cross-reference this number with [this resource](https://vimhelp.org/syntax.txt.html#cterm-colors) to see what named colors are available to you.
+* Colors may be specified by exact name (string) , integer , or (in certain applications) hexadecimal code.
 
 
 ## Modes
@@ -30,19 +35,41 @@
 
 ## Decoration
 ### Highlight the column
-* Use the command "set cursorcolumn"
-* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which you can read about below.
+* Use the command ```set cursorcolumn```
+* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which I describe [here](#setting-colors-manually).
+
 ### Highlight the row
-* Use the command "set cursorline"
-* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which you can read about below.
+* Use the command ```set cursorline```
+* If your Terminal is set to Dark Mode , then you may not notice a difference. If this is the case , then you will have to set the colors manually which I describe [here](#setting-colors-manually).
+
 ### Setting colors manually
-* Use the command "highlight colorcolumn cterm=\<choice\> ctermbg=\<choice\> ctermfg=\<choice\> ctermul=\<choice\>"
+* When referring specifically to the situation where commands ```set cursorcolumn``` and/or ```cursorline``` do not produce visible results in a Color Terminal that operates in Dark Mode , you can use the command ```set termguicolors``` instead of performing the below steps (but I don't actually understand what this command does).
+* Use the command ```highlight colorcolumn cterm=\<choice\> ctermbg=\<color\> ctermfg=\<color\> ctermul=\<color\>``` to manually specify colors and formatting
+    * For more information on color choices refer to [this section](#Color-Choices)
     * Option "cterm" is not clear to me. Using Vim in a Color Terminal with 8 colors I see no difference between setting this to "None" versus "bold". For now I will recommend setting it to "None". More information may be available [here](https://vimhelp.org/syntax.txt.html#highlight-cterm).
     * Option "ctermbg" sets the color for the highlight
     * Option "ctermfg" sets the color for the text that is being highlighted
     * Option "ctermul" I am not clear what it does. Its use may be tied to Option "cterm"?
-* For more information on color choices refer to [this section](#Color-Choices)
-* When referring specifically to the situation of commands "cursorcolumn" and/or "cursorline" not producing visible results in a Color Terminal in Dark Mode , you can use the command "set termguicolors" but I don't actually understand what this does.
+
+### Tabs , Spaces , and Indentation
+#### Set size of Tab
+* You can set the size of the Tab character with the command ```set ts=\<integer\>```
+#### Tabs versus Spaces
+* Vim's default behavior when you press Tab is to put in (write) a Tab character.
+* If you want Vim to overwrite the Tab character with the appropriate number of Space characters , then you can use the command ```set expandtab```
+#### Indentation
+* You can set the size (number of spaces) an indent occupies with the command ```set shiftwidth=\<integer\>```
+    * I do not know the behavior of the indent command when ```set noexpandtab``` is the case
+
+### Line numbers
+* You can show the absolute line numbers with the command ```set number```
+* You can show the relative line numbers with the command ```set number relative```
+
+### Highlight Matching Pair of Parentheticals
+* Vim can automatically highlight the matching pair of parentheticals with the command ```set showmatch```
+
+
+
 
 
 # My vimrc File
