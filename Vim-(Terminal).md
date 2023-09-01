@@ -94,38 +94,37 @@ syntax enable
 
 " Show either absolute or relative line numbers
 set number relativenumber
-
-" Vim will try to detect the type of file
+"
+" Vim will try to detect the type of file 
 filetype on
 
-" Set tabs to have 4 spaces
-set ts=4
-
-" Expand tabs into spaces
+" Tabs , Spaces , and Indents
+let tabSize = 4
+execute "set ts=".tabSize
+execute "set shiftwidth=".tabSize
 set expandtab
-
-" Indent when moving to the next line while writing code
 set autoindent
 
-" Vertical line at column #
-:set colorcolumn=80
 
-" When using the >> or << commands, shift lines by 4 spaces
-set shiftwidth=4
-
-" Highlight the line the cursor is currently in
+" Highlighting Row and Column
 set cursorline
-" highlight cursorline cterm=None ctermbg=Black ctermfg=Red
-highlight cursorline cterm=None ctermbg=Red ctermfg=White
-
-" Highlight the column the cursor is currently in
 set cursorcolumn
-" highlight cursorcolumn cterm=None ctermbg=Black ctermfg=Red
-highlight cursorcolumn cterm=None ctermbg=Red ctermfg=White
+autocmd WinEnter * setlocal cursorline
+autocmd WinEnter * setlocal cursorcolumn
+autocmd WinLeave * setlocal nocursorline
+autocmd WinLeave * setlocal nocursorcolumn
+"highlight cursorline   cterm=None       ctermbg=Black   ctermfg=Red
+"highlight cursorcolumn cterm=None       ctermbg=Black   ctermfg=Red
+highlight cursorline   cterm=None       ctermbg=Red     ctermfg=White
+highlight cursorcolumn cterm=None       ctermbg=Red     ctermfg=White
+"highlight cursorline   cterm=Inverse    ctermbg=None    ctermfg=None
+"highlight cursorcolumn cterm=Inverse    ctermbg=None    ctermfg=None
 
+" Vertical line at column #
+set colorcolumn=80
 " Show the matching part of the pair for [] {} and ()
 set showmatch
-
+"
 " Enable all Python syntax highlighting features
 " let python_highlight_all = 1
 
@@ -133,12 +132,13 @@ set showmatch
 set foldmethod=indent
 set foldlevel=99
 
-" Searching text in file
+" Highlight search terms
 set hlsearch
-" Find all matches from your search regardless of letter case
+" Ignore upper/lower-case when searching
 set ignorecase
-" Modify ignorecase to respect upper-case letters when they are specified
+" If user inputs capital letters , then respect upper/lower-case
 set smartcase
+
 
 
 "
