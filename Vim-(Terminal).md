@@ -33,6 +33,16 @@
 * Vim also has several "Modes" and I also don't understand how to distinguish between them.
 
 
+## Searching Text in File
+* When performing a search you can either search for the word currently under the cursor , or input a regular expression
+    * To use the word currently under the cursor as your search term , press ```*``` to step forwards or press ```#``` to step backwards
+    * To use a regular expression as your search term , use ```/<regular expression>``` to step forwards or press ```?<regular expression>``` to step backwards
+* To step through the matches from your search , use ```n``` to step forwards and ```#``` to step backwards
+* Use the command ```set hlsearch``` to highlight the matches from your search
+* Use the command ```set ignorecase``` to input only lower-case letters and find all matches irrespective of case
+* Use the command ```set smartcase``` to respect upper-case letters only when you input them in the search
+
+
 ## Decoration
 ### Highlight the Cursor's Column / Row
 * Use the command ```set cursorcolumn``` to highlight the column the Cursor is currently in
@@ -122,6 +132,14 @@ set showmatch
 " Enable folding
 set foldmethod=indent
 set foldlevel=99
+
+" Searching text in file
+set hlsearch
+" Find all matches from your search regardless of letter case
+set ignorecase
+" Modify ignorecase to respect upper-case letters when they are specified
+set smartcase
+
 
 "
 ```
