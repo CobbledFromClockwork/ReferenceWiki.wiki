@@ -157,3 +157,9 @@ set updatetime=250
 ```
 
 
+
+
+# Using Vim
+
+
+
