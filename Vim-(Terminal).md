@@ -29,15 +29,8 @@
 * Colors may be specified by exact name (string) , integer , or (in certain applications) hexadecimal code.
 
 
-## Modes
-* Vim also has several "Modes" and I also don't understand how to distinguish between them.
-
-
-## Searching Text in File
-* When performing a search you can either search for the word currently under the cursor , or input a regular expression
-    * To use the word currently under the cursor as your search term , press ```*``` to step forwards or press ```#``` to step backwards
-    * To use a regular expression as your search term , use ```/<regular expression>``` to step forwards or press ```?<regular expression>``` to step backwards
-* To step through the matches from your search , use ```n``` to step forwards and ```#``` to step backwards
+## Highlight Search Results
+* For an explanation on how to perform searches [refer to this section](#how-to-search-text)
 * Use the command ```set hlsearch``` to highlight the matches from your search
 * Use the command ```set ignorecase``` to input only lower-case letters and find all matches irrespective of case
 * Use the command ```set smartcase``` to respect upper-case letters only when you input them in the search
@@ -157,9 +150,54 @@ set updatetime=250
 ```
 
 
-
-
 # Using Vim
+## Basic operation
+### Modes
+* Vim has 3 "Modes". The User is always in one of the 3 Modes.
+    * "Normal Mode" 
+    * "Insert Mode" 
+    * "Visual Mode" 
 
 
+### Navigation (Normal Mode)
+* Use the Arrow Keys to move the cursor one character
+* ```0``` moves the Cursor to the beginning of the Line
+* ```$``` moves the Cursor to the end of the Line
+* ```gg``` moves the Cursor to the beginning of the File
+* ```G``` moves the Cursor to the end of the File
+* ```H``` moves the Cursor to the top of the screen
+* ```M``` moves the Cursor to the middle of the screen
+* ```L``` moves the Cursor to the bottom of the screen
+* ```CTRL + b``` moves the Cursor up one full screen
+* ```CTRL + u``` moves the Cursor up one half screen
+* ```CTRL + f``` moves the Cursor down one full screen
+* ```CTRL + d``` moves the Cursor down one half screen
+
+
+### Basic Editing
+* Press ```i``` to enter Insert Mode
+* Press ```ESC``` to return to Normal Mode
+* Press ```u``` to Undo
+* Press ```CTRL + r``` to redo
+* Press ```dd``` to Cut the Line the Cursor is currently on
+* Press ```p``` to Paste after the Cursor
+
+
+## Advanced Operation
+### How to Search Text
+* [Refer to this section](#highlight-search-results) regarding preferences related to search
+* When performing a search you can either search for the word currently under the cursor , or input a regular expression
+    * To use the word currently under the cursor as your search term , press ```*``` to step forwards or press ```#``` to step backwards
+    * To use a regular expression as your search term , use ```/<regular expression>``` to step forwards or press ```?<regular expression>``` to step backwards
+* To step through the matches from your search , use ```n``` to step forwards and ```#``` to step backwards
+
+### Advanced Editing
+* Cut
+    * Press ```dd``` to Cut the entire Line the Cursor is currently on
+    * Press ```d + <integer> + <up or down>``` to Cut the specified number of Lines in the specified direction
+    * Press ```d + <integer> + w``` to Cut the specified number of Words ahead of the Cursor
+    * Press ```d + <integer> + W``` to Cut the specified number of Tokens ahead of the Cursor
+* Copy
+    * Press ```yy``` to Copy the entire Line the Cursor is currently on
+    * The formulas used in the Cut Command , ```d``` , apply to the Copy Command , ```y```.
 
