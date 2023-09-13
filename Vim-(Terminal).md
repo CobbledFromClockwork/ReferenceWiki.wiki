@@ -140,6 +140,11 @@
 * Copy
     * Press ```yy``` to Copy the entire Line the Cursor is currently on
     * The formulas used in the Cut Command , ```d``` , apply to the Copy Command , ```y```.
+* Indent
+    * Press ```>>``` to increase the Indent of the Line the Cursor is currently on
+        * Press ```> + <integer> + <up or down>``` to increase the Indent of the specified number of Lines in the specified direction
+    * Press ```<<``` to decrease the Indent of the Line the Cursor is currently on
+
 
 
 ### Split-Screen Operation
