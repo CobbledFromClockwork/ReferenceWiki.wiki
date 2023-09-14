@@ -2,8 +2,18 @@
 * Reportlab Page Numbers is unintegrated
 
 
-# Imports (Relative)
-* You will use the packages "os" and "sys" alongside the special Object __file__ to acquire the path to the .PY file you are currently in
+# Imports
+## Absolute
+* Python only has access to the Filepaths listed in its Path variable. This includes the default location as well as the location of the File it is currently in (**currently** , meaning that this Filepath will be lost when the Scope leaves the File)
+* You have access to Python Standard Library Packages as well as any Packages you have installed in your Virtual Environment
+```python
+import sys
+import os
+import numpy
+import pandas
+```
+## Relative
+* You will use the packages "os" and "sys" and the special Object __file__ to acquire the Filepath to the .PY file you are currently in. Then you will add that Filepath to your Path Variable
 * The code block below assumes that there is a folder "modules" containing the Python Files you wish to import
 ```python
 """
@@ -12,8 +22,8 @@ Import Requirements
 import sys
 import os
 
-sys.path/append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder1/"
-sys.path/append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder2/"
+sys.path.append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder1/"
+sys.path.append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder2/"
 ```
 
 
