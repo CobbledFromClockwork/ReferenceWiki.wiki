@@ -44,6 +44,21 @@
         * “I will Commit these changes after I have tested and validated the project.”
     * Noun , used to refer to the comment attached to the commit.
         * “I read your Commit from last night , it was very helpful!"
+* "Push"
+    * Verb , The act of updating the Git Client’s Network Repository with all of the Commits (updated Versions of the Files , new Files , deleted Files) to the Local Repository that have occurred since the last push.
+        * “Now that I have tested my changes and verified the new function works as intended , I will Push my changes to GitHub.”
+* "Pull"
+    * Verb , The act up updating your Local Repository with all of the Commits to the Network Repository that have occurred since your last Pull.
+        * "I updated the Repo last night so make sure you Pull in the changes before you start work today."
+* "Clone"
+    * Verb , The act of downloading a repository from a Git client onto your local machine.
+        * One Clones when one does not have a Local Repository
+        * "I really messed up my local Commit history so I'm going to delete my Repo , Clone it anew , and restart my work from yesterday."
+
+
+
+
+
 
 
 # History Graphs
