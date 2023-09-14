@@ -340,7 +340,21 @@ if __name__ == "__main__" :
 
 #
 ```
-
+* Output log file looks like this
+```
+2023-09-14 16:22:58,156 - [main.py             ::  21] - Start main.py
+2023-09-14 16:22:58,156 - [subcalls.py         ::  22] -     Start func_100
+2023-09-14 16:22:58,156 - [subcalls.py         ::  43] -         Start func_110
+2023-09-14 16:22:58,156 - [subcalls.py         ::  50] -         End func_110
+2023-09-14 16:22:58,156 - [subcalls.py         ::  32] -     End func_100
+2023-09-14 16:22:58,156 - [subcalls.py         ::  61] -     Start func_200
+2023-09-14 16:22:58,156 - [subcalls.py         ::  82] -         Start func_210
+2023-09-14 16:22:58,171 - [subcalls.py         :: 103] -             Start func_211
+2023-09-14 16:22:58,171 - [subcalls.py         :: 110] -             End func_211
+2023-09-14 16:22:58,171 - [subcalls.py         ::  92] -         End func_210
+2023-09-14 16:22:58,171 - [subcalls.py         ::  71] -     End func_200
+2023-09-14 16:22:58,171 - [main.py             ::  34] - End main.py
+```
 
 
 # Reportlab
