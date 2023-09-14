@@ -1,6 +1,7 @@
 # To Do List
 * Reportlab Page Numbers is unintegrated
 * Whittle down the Py File
+* Logging has code blocks formatted incorrectly
 
 
 # Imports
@@ -26,6 +27,320 @@ import os
 sys.path.append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder1/"
 sys.path.append(os.path.realpath(__file__)).split('modules')[0] + "modules/folder2/"
 ```
+
+
+# Logging
+* Imports
+    * logging
+    * time
+    * sys
+* This tutorial uses 3 Files
+    * "config.py"
+        * Write a Function to make Logging Class Objects
+        * Write a Function to de/crease the indent in the logged text
+        * Initialize the Logging Class Object 
+        * Define to where the log Files are written
+```python
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Declare Imports 
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+import logging
+import time
+import sys
+
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Define Functions 
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+def make_a_logger(
+    name_of_logger , log_file_path , logging_level , console_output
+    ) :
+    """
+    name_of_logger
+        type = string
+
+    log_file_path
+        type = string
+
+    logging_level
+        type = 
+
+    console_output
+        type = bool
+    """
+    
+    # Make a logging-class object , name_of_logger
+    l = logging.getLogger( name = name_of_logger )
+    
+    # Define where the log files will be located , also write to a new file
+    _filename = log_file_path + time.strftime('%Y%m%d_%H%M%S') + '_'
+    _filename += name_of_logger + '.log'
+    # Should this be Append ??
+    _mode = 'w'
+    fileHandler = logging.FileHandler(
+        filename = _filename ,
+        mode = _mode ,
+        )
+
+    # Define the format of the text in the logging file
+    _fmt = '%(asctime)s - [%(filename)-20s::%(lineno)4s] - %(message)s'
+    formatter = logging.Formatter( fmt = _fmt )
+    
+    # Apply the format to the files that are written to disk
+    fileHandler.setFormatter( fmt = formatter )
+
+    # If console is available , then output and format the text
+    if console_output == True :
+        # Enable output to the console
+        streamHandler = logging.StreamHandler()
+        # Format the logging in the console
+        streamHandler.setFormatter( fmt = formatter )
+        # Set the streamHandler to the logging-class object
+        l.addHandler(hdlr = streamHandler )
+
+    # Log events >= this level will be recorded
+    l.setLevel( level = logging_level )
+
+    # Set the fileHandler to the logging-class object
+    l.addHandler( hdlr = fileHandler )
+
+    # Output the logging-class object
+    return l
+
+
+
+def edit_log_indent (in_or_out) :
+    """
+    in_or_out
+        type = string
+        values = "in" or "out"
+    """
+    import config
+    # Set the size of the indent
+    _indent = "    "
+
+    # If the User wants to increase the indent
+    if in_or_out == "in" :
+        config.log_indent = _indent + config.log_indent
+    
+    # If the User wants to decrease the indent
+    elif in_or_out == "out" :
+        if config.log_indent[0:4] != _indent :
+            _exit_msg = "Function config.edit_log_indent() attempted to remove"
+            _exit_msg += " an indent when none were available."
+            sys.exit(_exit_msg)
+        else :
+            config.log_indent = config.log_indent[4:]
+    
+    # If an illegal operation was chosen
+    else :
+        _exit_msg = "Illegal value passed to ~/config.edit_log_indent("
+        _exit_msg += "in_or_out). Expected type string with value \"in\" or"
+        _exit_msg += "\"out\" but received " + str(in_or_out) + "."
+        sys.exit(_exit_msg)
+
+    return
+
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""   Run Script
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+# Define the location of the log file
+_log_file_path = "c:\\Users\\egennis\\Documents\\GitRepos\\ReferenceWiki\\"
+_log_file_path += "LogFiles\\"
+
+# Make a log for the events
+events_log = make_a_logger(
+    name_of_logger = 'events_log' ,
+    log_file_path = _log_file_path ,
+    logging_level = logging.INFO ,
+    console_output = True ,
+    )
+
+# This Object (string) holds the indent level for the log file
+log_indent = ''
+
+
+
+#
+```
+
+    * "subcalls.py" : 
+        * Functions called by main.py
+        * Functions called by each other
+        * Write messages to logger
+
+```python
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Declare Imports 
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+import config
+
+
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Define Functions
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+def func_100 () :
+    # Log the start of this Function
+    config.edit_log_indent(   "in"   )
+    _log_msg = config.log_indent + "Start func_100"
+    config.events_log.info(   _log_msg   )
+
+    # Do something within this Function
+    a = 100
+
+    # Call a sub-Function
+    func_110()
+
+    # Log the end of this Function
+    _log_msg = config.log_indent + "End func_100"
+    config.events_log.info(   _log_msg   )
+    config.edit_log_indent(   "out"   )
+
+    return
+
+
+
+def func_110 () :
+    # Log the start of this Function
+    config.edit_log_indent(   "in"   )
+    _log_msg = config.log_indent + "Start func_110"
+    config.events_log.info(   _log_msg   )
+
+    # Do something within this Function
+    a = 110
+
+    # Log the end of this Function
+    _log_msg = config.log_indent + "End func_110"
+    config.events_log.info(   _log_msg   )
+    config.edit_log_indent(   "out"   )
+
+    return
+
+
+
+def func_200 () :
+    # Log the start of this Function
+    config.edit_log_indent(   "in"   )
+    _log_msg = config.log_indent + "Start func_200"
+    config.events_log.info(   _log_msg   )
+
+    # Do something within this Function
+    a = 200
+
+    # Call a sub-Function
+    func_210()
+
+    # Log the end of this Function
+    _log_msg = config.log_indent + "End func_200"
+    config.events_log.info(   _log_msg   )
+    config.edit_log_indent(   "out"   )
+
+    return
+
+
+
+def func_210 () : 
+    # Log the start of this Function
+    config.edit_log_indent(   "in"   )
+    _log_msg = config.log_indent + "Start func_210"
+    config.events_log.info(   _log_msg   )
+
+    # Do something within this Function
+    a = 210
+
+    # Call a sub-Function
+    func_211()
+
+    # Log the end of this Function
+    _log_msg = config.log_indent + "End func_210"
+    config.events_log.info(   _log_msg   )
+    config.edit_log_indent(   "out"   )
+
+    return
+
+
+
+def func_211 () :
+    # Log the start of this Function
+    config.edit_log_indent(   "in"   )
+    _log_msg = config.log_indent + "Start func_211"
+    config.events_log.info(   _log_msg   )
+
+    # Do something within this Function
+    a = 211
+
+    # Log the end of this Function
+    _log_msg = config.log_indent + "End func_211"
+    config.events_log.info(   _log_msg   )
+    config.edit_log_indent(   "out"   )
+
+    return
+
+
+
+#
+```
+    * "main.py"
+        * Call Functions in Subcalls.py
+        * Send messages to the logger
+```python
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Declare Imports 
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+import config
+import subcalls 
+
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""  Run Script 
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+if __name__ == "__main__" :
+    # Log the beginning of the script
+    _log_msg = config.log_indent + "Start main.py"
+    config.events_log.info(   _log_msg   )
+
+    
+    # Increase indent when calling a sub-function
+    subcalls.func_100()
+    
+
+    # Increase indent when calling a sub-function
+    subcalls.func_200()
+
+
+    # Log the end of the script
+    _log_msg = config.log_indent + "End main.py"
+    config.events_log.info(   _log_msg   )
+
+
+#
+```
+
 
 
 # Reportlab
