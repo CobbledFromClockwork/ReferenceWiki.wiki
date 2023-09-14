@@ -168,7 +168,7 @@
 
 
 # My vimrc File
-```
+```Vim Help File
 " Enable syntax highlighting
 syntax enable
 
