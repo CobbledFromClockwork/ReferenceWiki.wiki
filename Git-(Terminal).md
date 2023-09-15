@@ -82,10 +82,11 @@
 
 # Commands
 ## Clone
-* [Clones](\"Clone\") a Network Repo into your Local Filesystem
+* Clones a Network Repo into your Local Filesystem
 * Examples
     * ```git clone <GitHub Repo URL>``` to Clone a Network Repo into your Terminal's pwd
-
-
 ## Add
-* Examples : ```git add folder1/file1.py folder2/file2.py``` 
+* Adds Files to the Stage (prior to Commit)
+* Examples
+    * ```git add folder1/file1.py folder2/file2.py``` to add these 2 Files to the Stage
+    * ```git add .``` to add **all** Files (and deleted Files) to the Stage
