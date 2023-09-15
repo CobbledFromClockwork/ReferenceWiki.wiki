@@ -18,6 +18,9 @@
 * Using Git allows you to keep **one** copy of the Files in question on your machine , recover old versions of Files , upload every state of your project to a server so you can access it from other machines, and much more.
 
 
+# How to Use Git
+* Vocabulary words will be defined in the next section. For now , read
+* Your coworker invites you to a [Project]("Project")
 
 
 # Vocabulary and Commands
