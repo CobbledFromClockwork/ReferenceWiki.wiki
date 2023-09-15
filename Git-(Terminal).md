@@ -77,3 +77,15 @@
     * ```git prettygraph```
     * ```git detailgraph```
 
+
+
+
+# Commands
+## Clone
+* [Clones]("Clone") a Network Repo into your Local Filesystem
+* Examples
+    * ```git clone <GitHub Repo URL>``` to Clone a Network Repo into your Terminal's pwd
+
+
+## Add
+* Examples : ```git add folder1/file1.py folder2/file2.py``` 
