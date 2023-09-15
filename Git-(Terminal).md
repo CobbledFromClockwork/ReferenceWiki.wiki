@@ -22,45 +22,67 @@
 
 # How to Use Git
 * Vocabulary words will be defined in the next section. For now , read
-* Your coworker invites you to a [Project](Project)
+* Your coworker invites you to a [Project](#project).
+* You [Clone](#clone) the [Repo](#repository) onto your machine.
+* You [Checkout](#checkout) a (Branch)[#branch] (possibly a new Branch) then edit , add , and delete some Files.
+* After working for a while you decide that the state of your work is worth preserving so you (Commit)[#commit] your changes.
+    * This Commit only exists in your Local Repo.
+* You repeat the last 2 steps several times , and now you have several Commits.
+* Your team has a Code Review meeting to examine your work. They may decide to squash some of your commits , but it is agreed that your work can be merged into the Main Branch.
+* You (Pull)[#pull] the Project from the Network Repo to ensure your Main Branch is up-to-date , incorporate the feedback from the Code Review , and (Merge)[#merge] your latest Commit into the Main Branch.
+* You (Push)[#push] the Project to the Network Repository and notify your team.
 
 
 
 
 # Vocabulary and Commands
 ## Git
-    * Noun , A Revision Control System for electronic files frequently employed in software development.
-        * “We should find a new Git-based Revision Control System for the department.”
+* Noun , A Revision Control System for electronic files frequently employed in software development.
+    * “We should find a new Git-based Revision Control System for the department.”
+
+
 ## Git Client
-    * Noun , A Service which employs Git 
-        * "GitHub is one of several Git Clients."
+* Noun , A Service which employs Git 
+    * "GitHub is one of several Git Clients."
+
+
 ## Project
-    * Noun , Any compendium of computer code , large or small , typically stored in a single folder (which may or may not have sub-folders).
-        * “We are starting a new project to analyze medically complex persons.” 
+* Noun , Any compendium of computer code , large or small , typically stored in a single folder (which may or may not have sub-folders).
+    * “We are starting a new project to analyze medically complex persons.” 
         * “This project has a lot of clever implementation; it would be beneficial to study it.”
+
+
 ## Repository
-    * Noun , A Folder which contains a Project. 
-        * A "Local Repository" is located on your machine
-        * A "Network Repository" is located on a Networked location via a Git Client
-        * “Can you please email me the URL for the repository?”
-        * “Where is your local repo?”
+* Noun , A Folder which contains a Project. 
+    * A "Local Repository" is located on your machine
+    * A "Network Repository" is located on a Networked location via a Git Client
+    * “Can you please email me the URL for the repository?”
+    * “Where is your local repo?”
+
+
 ## Commit
-    * Verb , The act of logging the changes you made to the files as a revision within the Revision Control System.  Usually , one will write a helpful comment describing what was changed.
-        * Committing happens locally, **not on the Git Client**.  You do not need to be connected to the internet to commit your files.
-        * One is able to Commit a single file, several files, or the entire local repository.
-        * “I will Commit these changes after I have tested and validated the project.”
-    * Noun , used to refer to the comment attached to the commit.
-        * “I read your Commit from last night , it was very helpful!"
+* Verb , The act of logging the changes you made to the files as a revision within the Revision Control System.  Usually , one will write a helpful comment describing what was changed.
+    * Committing happens locally, **not on the Git Client**.  You do not need to be connected to the internet to commit your files.
+    * One is able to Commit a single file, several files, or the entire local repository.
+    * “I will Commit these changes after I have tested and validated the project.”
+* Noun , used to refer to the comment attached to the commit.
+    * “I read your Commit from last night , it was very helpful!"
+
+
 ## Push
-    * Verb , The act of updating the Git Client’s Network Repository with all of the Commits (updated Versions of the Files , new Files , deleted Files) to the Local Repository that have occurred since the last push.
-        * “Now that I have tested my changes and verified the new function works as intended , I will Push my changes to GitHub.”
+* Verb , The act of updating the Git Client’s Network Repository with all of the Commits (updated Versions of the Files , new Files , deleted Files) to the Local Repository that have occurred since the last push.
+    * “Now that I have tested my changes and verified the new function works as intended , I will Push my changes to GitHub.”
+
+
 ## Pull
-    * Verb , The act up updating your Local Repository with all of the Commits to the Network Repository that have occurred since your last Pull.
-        * "I updated the Repo last night so make sure you Pull in the changes before you start work today."
+* Verb , The act up updating your Local Repository with all of the Commits to the Network Repository that have occurred since your last Pull.
+    * "I updated the Repo last night so make sure you Pull in the changes before you start work today."
+
+
 ## Clone
-    * Verb , The act of downloading a repository from a Git client onto your local machine.
-        * One Clones when one does not have a Local Repository
-        * "I really messed up my local Commit history so I'm going to delete my Repo , Clone it anew , and restart my work from yesterday."
+* Verb , The act of downloading a repository from a Git client onto your local machine.
+    * One Clones when one does not have a Local Repository
+    * "I really messed up my local Commit history so I'm going to delete my Repo , Clone it anew , and restart my work from yesterday."
 
 
 
