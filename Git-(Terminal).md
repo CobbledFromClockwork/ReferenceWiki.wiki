@@ -82,7 +82,7 @@
 
 # Commands
 ## Clone
-* [Clones]("Clone") a Network Repo into your Local Filesystem
+* [Clones](\"Clone\") a Network Repo into your Local Filesystem
 * Examples
     * ```git clone <GitHub Repo URL>``` to Clone a Network Repo into your Terminal's pwd
 
