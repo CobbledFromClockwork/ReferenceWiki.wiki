@@ -174,10 +174,15 @@ log_indent = ''
 #
 ```
 
-    * "subcalls.py" : 
-        * Functions called by main.py
-        * Functions called by each other
-        * Write messages to logger
+
+
+
+* "subcalls.py" : 
+    * Functions called by main.py
+    * Functions called by each other
+    * Write messages to logger
+
+
 
 ```python
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -298,9 +303,17 @@ def func_211 () :
 
 #
 ```
-    * "main.py"
-        * Call Functions in Subcalls.py
-        * Send messages to the logger
+
+
+
+
+* "main.py"
+    * Call Functions in Subcalls.py
+    * Send messages to the logger
+
+
+
+
 ```python
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 """"""  Declare Imports 
