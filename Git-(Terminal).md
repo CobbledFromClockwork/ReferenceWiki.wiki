@@ -47,9 +47,9 @@
 
 
 ## Project
-* Noun , Any compendium of computer code , large or small , typically stored in a single folder (which may or may not have sub-folders).
+* Noun , Any compendium of computer Files , large or small , typically stored in a single folder (which may or may not have sub-folders).
     * “We are starting a new project to analyze medically complex persons.” 
-        * “This project has a lot of clever implementation; it would be beneficial to study it.”
+    * “This project has a lot of clever implementation; it would be beneficial to study it.”
 
 
 ## Repository
@@ -85,7 +85,55 @@
     * "I really messed up my local Commit history so I'm going to delete my Repo , Clone it anew , and restart my work from yesterday."
 
 
+## Rebase (but not Squashing)
+* The Rebase Command holds the potential for utmost disaster.
+    * Prior to using the Rebase Command I recommend duplicating your entire repo in a safe location
+* "Rebasing" takes an entire Branch , severs its connection to the commit it is Branched from , and relocates it to a different Commit (thereby changing the base , a.k.a. "re-base").
+    * Suppose you have a Project like below :
+```mermaid
+flowchart LR;
+    m01[Origin]
+    m02[Merge ETL]
+    m03[User configs]
+    e01[MySQL Functions]
+    e02[ETL Functions]
+    l01[Logging functions]
+    l02[Output Files]
 
+    m01 --> |Dev2| l01
+    l01 --> |Dev2| l02    m01 --> |Dev1| e01
+    e01 --> |Dev1| e02
+    e02 --> m02
+
+
+
+    m01 --> |Main| m02
+    m02 --> |Main| m03
+```
+    * Suppose it makes sense to incorporate the updates from Commit "Merge ETL" into the Logging Branch.
+    * The fastest way to do this is to Rebase the Logging Branch on/after the "Major updates" Commit. Now the Project history will look like this :
+```mermaid
+flowchart LR;
+    m01[Origin]
+    m02[Merge ETL]
+    m03[User configs]
+    e01[MySQL Functions]
+    e02[ETL Functions]
+    l01[Logging functions]
+    l02[Output Files]
+
+    m01 --> |Dev1| e01
+    e01 --> |Dev1| e02
+    e02 --> m02
+
+    m01 --> |Main| m02
+    m02 --> |Main| m03
+
+    m02 --> |Dev2| l01
+    l01 --> |Dev2| l02
+```
+
+## Squashing (Sqaushing)
 
 
 
