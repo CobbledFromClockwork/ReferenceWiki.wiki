@@ -86,52 +86,39 @@
 
 
 ## Rebase (but not Squashing)
-* The Rebase Command holds the potential for utmost disaster.
-    * Prior to using the Rebase Command I recommend duplicating your entire repo in a safe location
-* "Rebasing" takes an entire Branch , severs its connection to the commit it is Branched from , and relocates it to a different Commit (thereby changing the base , a.k.a. "re-base").
-    * Suppose you have a Project like below :
-```mermaid
-flowchart LR;
-    m01[Origin]
-    m02[Merge ETL]
-    m03[User configs]
-    e01[MySQL Functions]
-    e02[ETL Functions]
-    l01[Logging functions]
-    l02[Output Files]
+* The Rebase Command holds the potential for utmost disaster. **Prior to using the Rebase Command I recommend duplicating your entire repo in a safe location.** It provides functionality to :
+    * Delete Commits
+    * "Squash" Commits (condense several Commits into one Commit)
+    * "Rebase" Commits (define a new parent Commit for an ordered sequence of Commits)
+* Suppose you have a Project like below :
+    ```mermaid
+    flowchart LR;    
+        M01 --> |Logging| L01
+        L01 --> |Logging| L02
 
-    m01 --> |Dev2| l01
-    l01 --> |Dev2| l02    m01 --> |Dev1| e01
-    e01 --> |Dev1| e02
-    e02 --> m02
+        M01 --> |Main| M02
+        M02 --> |Main| M03
+        M03 --> |Main| M04
 
 
+        M01 --> |ETL| E01
+        E01 --> |ETL| E02
+        E02 --> |ETL| E03
 
-    m01 --> |Main| m02
-    m02 --> |Main| m03
-```
-    * Suppose it makes sense to incorporate the updates from Commit "Merge ETL" into the Logging Branch.
+        E02 --> |Security| S01
+        S01 --> |Security| S02
+    ```
+    * Suppose it makes sense to incorporate the updates from Commit "M02" into the Logging Branch.
     * The fastest way to do this is to Rebase the Logging Branch on/after the "Major updates" Commit. Now the Project history will look like this :
-```mermaid
-flowchart LR;
-    m01[Origin]
-    m02[Merge ETL]
-    m03[User configs]
-    e01[MySQL Functions]
-    e02[ETL Functions]
-    l01[Logging functions]
-    l02[Output Files]
-
-    m01 --> |Dev1| e01
-    e01 --> |Dev1| e02
-    e02 --> m02
-
-    m01 --> |Main| m02
-    m02 --> |Main| m03
-
-    m02 --> |Dev2| l01
-    l01 --> |Dev2| l02
-```
+    ```mermaid
+    flowchart LR;
+        M01 --> |Main| M02
+        M02 --> |Main| M03
+    
+        M02 --> |Logging| L01
+        L01 --> |Logging| L02
+    ```
+    * You can achieve this with the Command ```git rebase 
 
 ## Squashing (Sqaushing)
 
