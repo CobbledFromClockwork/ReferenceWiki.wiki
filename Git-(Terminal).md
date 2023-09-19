@@ -90,35 +90,49 @@
     * Delete Commits
     * "Squash" Commits (condense several Commits into one Commit)
     * "Rebase" Commits (define a new parent Commit for an ordered sequence of Commits)
-* Suppose you have a Project like below :
+* Here is the Rebase Command in general form. I recommend always using it in this elongated form because it avoids shorthand which could lead to misunderstanding and mistakes , it scales well into other uses (e.g. deleting Commits) , and one uses the same pattern when using the names of Branches instead of the names of Commits : ```git rebase --onto <new parent Commit> <current parent Commit> <most recent Commit to move>```
+* Suppose you have a Project like the diagram below. We will present a few examples of using the Rebase Command
     ```mermaid
     flowchart LR;    
-        M01 --> |Logging| L01
-        L01 --> |Logging| L02
+        M01 --> |BranchA| A01
+        A01 --> |BranchA| A02
+        A02 --> |BranchA| A03
 
         M01 --> |Main| M02
         M02 --> |Main| M03
-        M03 --> |Main| M04
 
+        M01 --> |BranchB| B01
+        B01 --> |BranchB| B02
+        B02 --> |BranchB| B03
+        B03 --> |BranchB| B04
+        B04 --> |BranchB| B05
 
-        M01 --> |ETL| E01
-        E01 --> |ETL| E02
-        E02 --> |ETL| E03
-
-        E02 --> |Security| S01
-        S01 --> |Security| S02
+        B02 --> |BranchC| C01
+        C01 --> |BranchC| C02
+        C02 --> |BranchC| C03
     ```
-    * Suppose it makes sense to incorporate the updates from Commit "M02" into the Logging Branch.
-    * The fastest way to do this is to Rebase the Logging Branch on/after the "Major updates" Commit. Now the Project history will look like this :
+* Suppose it makes sense to incorporate the updates from Commit "M02" into the Branch "BranchA". The fastest way to do this is to Rebase BranchA on the Commit M02.
+   * ```git rebase --onto M02 M01 A03```
     ```mermaid
-    flowchart LR;
+    flowchart LR;    
+        M02 --> |BranchA| A01
+        A01 --> |BranchA| A02
+        A02 --> |BranchA| A03
+
         M01 --> |Main| M02
         M02 --> |Main| M03
-    
-        M02 --> |Logging| L01
-        L01 --> |Logging| L02
+
+        M01 --> |BranchB| B01
+        B01 --> |BranchB| B02
+        B02 --> |BranchB| B03
+        B03 --> |BranchB| B04
+        B04 --> |BranchB| B05
+
+        B02 --> |BranchC| C01
+        C01 --> |BranchC| C02
+        C02 --> |BranchC| C03
     ```
-    * You can achieve this with the Command ```git rebase 
+
 
 ## Squashing (Sqaushing)
 
