@@ -90,10 +90,10 @@
     * Delete Commits
     * "Squash" Commits (condense several Commits into one Commit)
     * "Rebase" Commits (define a new parent Commit for an ordered sequence of Commits)
-* Here is the Rebase Command in general form. I recommend always using it in this elongated form because it avoids shorthand which could lead to misunderstanding and mistakes , it scales well into other uses (e.g. deleting Commits) , and one uses the same pattern when using the names of Branches instead of the names of Commits : ```git rebase --onto <new parent Commit> <current parent Commit> <most recent Commit to move>```
+* Here is the Rebase Command in general form. I recommend always using it in this elongated form because it avoids shorthand which could lead to misunderstanding and mistakes , it scales well into other uses (e.g. deleting Commits) , and one uses the same pattern when using the names of Branches instead of the names of Commits : ```git rebase --onto <new parent for the Commits you are Rebasing> <current parent of the Commits you are Rebasing> <Head of the Commits you are Rebasing>```
 * Suppose you have a Project like the diagram below. We will present a few examples of using the Rebase Command
     ```mermaid
-    flowchart LR;    
+    flowchart LR
         M01 --> |BranchA| A01
         A01 --> |BranchA| A02
         A02 --> |BranchA| A03
@@ -107,14 +107,15 @@
         B03 --> |BranchB| B04
         B04 --> |BranchB| B05
 
-        B02 --> |BranchC| C01
+        B01 --> |BranchC| C01
         C01 --> |BranchC| C02
         C02 --> |BranchC| C03
     ```
 * Suppose it makes sense to incorporate the updates from Commit "M02" into the Branch "BranchA". The fastest way to do this is to Rebase BranchA on the Commit M02.
-   * ```git rebase --onto M02 M01 A03```
+    * ```git rebase --onto Main~1 Main~2 BranchA```
+    * ```git rebase --onto M02 M01 BranchA```
     ```mermaid
-    flowchart LR;    
+    flowchart LR
         M02 --> |BranchA| A01
         A01 --> |BranchA| A02
         A02 --> |BranchA| A03
@@ -128,11 +129,33 @@
         B03 --> |BranchB| B04
         B04 --> |BranchB| B05
 
-        B02 --> |BranchC| C01
+        B01 --> |BranchC| C01
         C01 --> |BranchC| C02
         C02 --> |BranchC| C03
     ```
+* Rebasing all of BranchA to the end of Main
+    * ```git rebase --onto Main M01 BranchA```
+    * ```git rebase --onto Main Main~2 BranchA```
+    * ```git rebase Main BranchA``` **Please note** this Command does not use the --onto Option therefore I do not recommend its use!
+    ```mermaid
+    flowchart LR
+        M03 --> |BranchA| A01
+        A01 --> |BranchA| A02
+        A02 --> |BranchA| A03
 
+        M01 --> |Main| M02
+        M02 --> |Main| M03
+
+        M01 --> |BranchB| B01
+        B01 --> |BranchB| B02
+        B02 --> |BranchB| B03
+        B03 --> |BranchB| B04
+        B04 --> |BranchB| B05
+
+        B01 --> |BranchC| C01
+        C01 --> |BranchC| C02
+        C02 --> |BranchC| C03
+    ```
 
 ## Squashing (Sqaushing)
 
