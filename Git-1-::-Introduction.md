@@ -25,16 +25,3 @@
 * Using Git allows you to keep **one** copy of the Files in question on your machine , recover old versions of Files , upload every state of your project to a server so you can access it from other machines, and much more.
 
 
-
-
-# How to Use Git
-* Vocabulary words will be defined in the next section. For now , read
-* Your coworker invites you to a [Project](#project).
-* You [Clone](#clone) the [Repo](#repository) onto your machine.
-* You [Checkout](#checkout) a (Branch)[#branch] (possibly a new Branch) then edit , add , and delete some Files.
-* After working for a while you decide that the state of your work is worth preserving so you (Commit)[#commit] your changes.
-    * This Commit only exists in your Local Repo.
-* You repeat the last 2 steps several times , and now you have several Commits.
-* Your team has a Code Review meeting to examine your work. They may decide to squash some of your commits , but it is agreed that your work can be merged into the Main Branch.
-* You (Pull)[#pull] the Project from the Network Repo to ensure your Main Branch is up-to-date , incorporate the feedback from the Code Review , and (Merge)[#merge] your latest Commit into the Main Branch.
-* You (Push)[#push] the Project to the Network Repository and notify your team.
