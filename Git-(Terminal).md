@@ -4,7 +4,7 @@
     * Other examples of Revision Control Systems include PDM , Subversion , etc.
 ## What is GitHub?
 * GitHub is a service that implements Git.
-* GitLab is a competing service that also uses Git
+* GitLab is a competing service that also implements Git.
 ## Why Use a Revision Control System?
 * You are probably used to writing text in a File (notepad , Microsoft Word , etc.). Consider this sequence of events :
     1. Suppose you write some text then save your work. 
@@ -156,6 +156,27 @@
         C01 --> |BranchC| C02
         C02 --> |BranchC| C03
     ```
+* Deleting Commits B02 and B03
+    * ```git rebase --onto BranchB~4 BranchB~2 BranchB```
+    * ```git rebase --onto B01 B03 BranchB```
+    ```mermaid
+    flowchart LR
+        M03 --> |BranchA| A01
+        A01 --> |BranchA| A02
+        A02 --> |BranchA| A03
+
+        M01 --> |Main| M02
+        M02 --> |Main| M03
+
+        M01 --> |BranchB| B01
+        B01 --> |BranchB| B04
+        B04 --> |BranchB| B05
+
+        B01 --> |BranchC| C01
+        C01 --> |BranchC| C02
+        C02 --> |BranchC| C03
+    ```
+
 
 ## Squashing (Sqaushing)
 
