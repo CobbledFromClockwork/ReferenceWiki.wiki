@@ -188,3 +188,7 @@
 * Examples
     * ```git add folder1/file1.py folder2/file2.py``` to add these 2 Files to the Stage
     * ```git add .``` to add **all** Files (and deleted Files) to the Stage
+
+
+# myreflog
+* ```myreflog = reflog --format='%C(auto)%h %<|(17)%gd %C(blue)%ci%C(reset) %gs %C(auto)%d%C(reset)'```
