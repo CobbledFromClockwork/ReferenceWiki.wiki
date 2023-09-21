@@ -5,12 +5,6 @@
 
 
 
-# What is GitHub?
-* GitHub is a service that implements Git.
-* GitLab is a competing service that also implements Git.
-
-
-
 
 # Why Use a Revision Control System?
 * You are probably used to writing text in a File (notepad , Microsoft Word , etc.). Consider this sequence of events :
@@ -25,3 +19,8 @@
 * Using Git allows you to keep **one** copy of the Files in question on your machine , recover old versions of Files , upload every state of your project to a server so you can access it from other machines, and much more.
 
 
+
+
+# What is GitHub?
+* GitHub is a service that implements Git.
+* GitLab is a competing service that also implements Git.
