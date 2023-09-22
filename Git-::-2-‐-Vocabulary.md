@@ -1,5 +1,4 @@
 # How to Use Git
-* Vocabulary words will be defined in the next section. For now , read
 * Your coworker invites you to a [Project](#project).
 * You [Clone](#clone) the [Repo](#repository) onto your machine.
 * You [Checkout](#checkout) a (Branch)[#branch] (possibly a new Branch) then edit , add , and delete some Files.
