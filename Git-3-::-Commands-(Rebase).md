@@ -1,10 +1,9 @@
 # Overview
 * The Rebase Command holds the potential for utmost disaster. **Prior to using the Rebase Command I recommend duplicating your entire repo in a safe location.** It provides functionality to :
-    * [Rebase Commits](#rebase-commits) (define a new parent Commit for an ordered sequence of Commits)
-    * [Squash Commits](#squash-commits) (condense several Commits into one Commit)
+    * [Rebase Commits](#rebase-commits)
+    * [Squash Commits](#squash-commits)
     * [Delete Commits](#delete-commits)
-* I recommend always using it in this elongated form because it avoids shorthand which could lead to misunderstanding and mistakes , it scales well into other uses (e.g. deleting Commits) , and one uses the same pattern when using the names of Branches instead of the names of Commits.
-* Here is the Rebase Command in general form. 
+* I recommend always using the command in this elongated form because it avoids shorthand which could lead to misunderstanding and mistakes and scales well into other uses.
     * ```git rebase --onto <new parent Commit> <current parent Commit> <Most recent Commit you are Rebasing>```
 * Suppose you have a Project like the diagram below. We will use this diagram for the worked examples below.
     ```mermaid
