@@ -191,11 +191,10 @@
 
 # myreflog
 * The RefLog is a useful tool to bring in Commits from another Repo, or to recover Commits you have Squashed or Deleted
-* **You should always duplicate your Repo before messing around with this**
+* **_You should always duplicate your Repo before messing around with this_**
 * This is how I have bound "reflog" into "myreflog" similar to how I bound "log" into "detailgraph"
 * ```myreflog = reflog --format='%C(auto)%h %<|(17)%gd %C(blue)%ci%C(reset) %gs %C(auto)%d%C(reset)'```
 * Line items in the RefLog will include an identifier (something like ```HEAD@{12}```) which you will pass to the ```reset``` command
-
 * An example to recover Commits you have Squashed or Deleted from the Repo you are currently in
     * Duplicate your Repo in case you make a mistake
     * Use ```git myreflog``` to find the proper identifier
@@ -203,7 +202,6 @@
     * Execute ```git reset --hard HEAD@{12}``` to recover the Commits you Squashed / Deleted
     * Execute ```git detailgraph``` to see how your commit history has changed
     * If you are satisfied, then delete the duplicated Repo
-
 * An example to bring in Commits from another Repo
     * Navigate into the Repo you want to add Commits to (we will call this Repo1)
     * Duplicate Repo1 in case you make a mistake
